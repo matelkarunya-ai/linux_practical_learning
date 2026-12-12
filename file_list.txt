@@ -1,0 +1,7 @@
+./logs/report1.txt
+./file_list.txt
+./reports/report5.txt
+./reports/report1.txt
+./reports/linux_permission.txt
+./reports/report3.txt
+./reports/report4.txt
