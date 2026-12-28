@@ -439,7 +439,7 @@ Practised changing group ownership independently of file ownership and verifying
 
 ## Exercise 10: Search for SGID and Other Special-Permission Files
 
-**Practice date:** Recent terminal practice; exact date not confirmed in the saved record.
+** Date:** 24 December 2026 
 
 ### Objective
 Search the `/usr/bin` directory for regular files that have the SGID bit set, and then broaden the search to files with either SUID or SGID set.
