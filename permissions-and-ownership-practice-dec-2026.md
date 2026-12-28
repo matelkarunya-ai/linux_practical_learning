@@ -2,7 +2,7 @@
 
 **Environment:** Kali Linux  
 **Practice directory:** `~/Documents/practice_directory`  
-**Practice period:** 14–19 December 2026  
+**Practice period:** 14–28 December 2026  
 **Topic:** Linux permissions, access checks, and file ownership
 
 This document records the recent practical exercises captured in the learning log. Commands and results below are based on the recorded terminal activity. Where a complete terminal transcript was not retained, only the recorded output is included.
@@ -391,6 +391,110 @@ Practised inspecting local account information, identifying the current user, ch
 
 ---
 
+---
+
+## Exercise 9: Change Group Ownership Using chgrp
+
+**Date:** 23 December 2026
+
+### Objective
+Create `group_test.txt`, set its permissions to `640`, change its group ownership to `root`, and verify the result.
+
+### Concept
+Linux files have an owner and an associated group. The `chgrp` command changes the group associated with a file. In this exercise, `sudo` was used because changing the group to `root` required elevated privileges.
+
+### Commands Used
+```bash
+cd ~/Documents/practice_directory
+touch group_test.txt
+chmod 640 group_test.txt
+sudo chgrp root group_test.txt
+ls -l
+stat group_test.txt
+```
+
+### Output
+The recorded `ls -l` entry was:
+
+```text
+-rw-r----- 1 kay root 0 Dec 23 18:22 group_test.txt
+```
+
+The recorded `stat` information confirmed:
+
+```text
+Size: 0
+Access: (0640/-rw-r-----)
+Uid: (1000/kay)
+Gid: (0/root)
+```
+
+### Observations
+The file owner remained `kay`, while its group changed to `root`. Its permission mode remained `640`.
+
+### Learning Outcome
+Practised changing group ownership independently of file ownership and verifying both ownership fields with `ls -l` and `stat`.
+
+---
+
+## Exercise 10: Search for SGID and Other Special-Permission Files
+
+**Practice date:** Recent terminal practice; exact date not confirmed in the saved record.
+
+### Objective
+Search the `/usr/bin` directory for regular files that have the SGID bit set, and then broaden the search to files with either SUID or SGID set.
+
+### Concept
+SUID and SGID are special permission bits:
+
+- **SUID (Set User ID):** When set on an executable file, the program runs with the file owner's effective user ID.
+- **SGID (Set Group ID):** When set on an executable file, the program runs with the file's group as its effective group ID.
+
+The `find` command's `-perm /MODE` form matches when **any** of the specified permission bits are set.
+
+### Commands Used
+Both searches were executed:
+
+```bash
+find /usr/bin -maxdepth 1 -type f -perm /2000 -ls
+find /usr/bin -maxdepth 1 -type f -perm /6000 -ls
+```
+
+### Command Explanation
+
+| Part | Purpose |
+|---|---|
+| `find /usr/bin` | Search inside `/usr/bin` |
+| `-maxdepth 1` | Search only this directory level, not its subdirectories |
+| `-type f` | Match regular files |
+| `-perm /2000` | Match files with the SGID bit set |
+| `-perm /6000` | Match files with either SUID or SGID set |
+| `-ls` | Display detailed information for each match |
+
+**Important distinction:** `-perm /6000` does not require both bits to be set. It matches a file if at least one of SUID or SGID is present. The `/2000` search specifically filters for SGID.
+
+### Output and Observations
+The terminal displayed matching entries from `/usr/bin`. The retained conversation includes examples such as:
+
+```text
+/usr/bin/expiry
+/usr/bin/umount
+/usr/bin/gpasswd
+/usr/bin/ssh-agent
+```
+
+This is an example list only, not a complete reproduction of the terminal output. The complete output transcript was not retained, so detailed permission strings and ownership for every match are not reproduced here.
+
+The user identified the search depth, file-type filter, permission filter, and listing option. One point to keep clear is that `-perm` selects permission bits to match, while the slash form means any listed bit may match.
+
+### Learning Outcome
+Practised locating files with special permission bits. This is relevant to Linux security reviews because SUID and SGID executables can affect privilege boundaries and should be understood during authorized system auditing.
+
+### Screenshot Evidence
+A terminal screenshot showing both search commands and their results would provide useful evidence. No screenshot has been confirmed as uploaded yet.
+
+---
+
 ## Overall Learning Summary
 
 These exercises covered several practical parts of Linux access control:
@@ -406,6 +510,6 @@ These exercises covered several practical parts of Linux access control:
 | `cat` | Display file contents |
 | `chown` | Change file ownership |
 | `getent` | Query system databases |
-| `sudo` | Run a command with elevated privileges |
+| `sudo` | Run a command with elevated privileges |\n| `chgrp` | Change a file's group ownership |\n| `find` | Search for files matching specified conditions |
 
 File permissions and ownership are fundamental access-control mechanisms. Understanding them helps when reviewing Linux accounts, investigating access failures, and assessing system security.
