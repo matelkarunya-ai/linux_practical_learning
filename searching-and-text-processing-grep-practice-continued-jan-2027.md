@@ -137,22 +137,22 @@ These exercises practised more complex username patterns using `grep -E`. The co
 
 **Exercise 47**
 ```bash
-grep -niE '^[a-m][0-9]:' /etc/passwd
+grep -niE '^[a-m][^:]*[0-9][^:]*:' /etc/passwd
 ```
 
 **Exercise 48**
 ```bash
-grep -niE '^(s|m)_[0-9]:' /etc/passwd
+grep -niE '^(s|m)[^:]*_[^:]*[0-9]:' /etc/passwd
 ```
 
 **Exercise 49**
 ```bash
-grep -niE '^(a|b|c)(_[0-9]|[0-9]_):' /etc/passwd
+grep -niE '^(a|b|c)[^:]*(_[^:]*[0-9]|[0-9][^:]*_):' /etc/passwd
 ```
 
 **Exercise 50**
 ```bash
-grep -niE '^(s|m|d)((|-)[0-9]|[0-9](-|)):' /etc/passwd
+grep -niE '^(s|m|d)[^:]*((|-)[^:]*[0-9]|[0-9][^:]*(-|)):' /etc/passwd
 ```
 
 ### Concepts practised
