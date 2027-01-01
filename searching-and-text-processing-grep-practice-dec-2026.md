@@ -189,25 +189,4 @@ The `-o` option prints only the part of each matching line that matches the patt
 - `-v` is useful when filtering out lines containing a particular pattern.
 - Searching `/etc/passwd` provided practice with real system account records.
 
-## Troubleshooting
 
-No command error was retained for these grep exercises. During the `-v` exercise, the learner initially said they did not know the option; after it was introduced, they ran the command successfully.
-
-## Learning Outcome
-
-Practised using `grep` to search system text files, narrow results with patterns and options, count matches, display line numbers, exclude matches, and extract only matching text. These skills are useful in Linux administration and authorized security work, including searching configuration files and reviewing logs.
-
-## Not Included Yet
-
-The next task introduced was a search using `grep -A 2`, but no terminal command or output from that task was provided in the retained record. It is therefore not documented as a completed exercise.
-
-The `-i` option was used in the recorded `-in` command. A separate standalone `-i` exercise is not included because its exact command and output were not retained.
-
-## Screenshot Evidence
-
-Suggested screenshot: a terminal view showing several of the executed `grep` commands and their results, especially the comparison between basic matching, `-w`, and `-o`.
-
-**Suggested filename:** `grep-search-options.png`  
-**Suggested location:** `screenshots/grep-search-options.png`
-
-No screenshot has been confirmed as uploaded to the repository.
